@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="1200.0" stylesheets="@menu-style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <AnchorPane prefHeight="900.0" prefWidth="200.0" style="-fx-background-color: black;">
+         <children>
+            <Label alignment="CENTER" layoutX="11.0" layoutY="6.0" prefHeight="100.0" prefWidth="200.0" text="Hello: ADMIN" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="141.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Orders" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="191.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Pricing" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="241.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Cars" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="291.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Users" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="341.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Customers" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="391.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Rentals" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="441.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Offers" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="491.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Statistics" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="6.0" layoutY="829.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Logout" textFill="WHITE">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </children>
+   <effect>
+      <InnerShadow />
+   </effect>
+</AnchorPane>
