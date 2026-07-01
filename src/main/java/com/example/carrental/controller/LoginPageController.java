@@ -24,6 +24,7 @@ public class LoginPageController {
 
     @FXML
     private Button loginButton;
+
     private final AuthService authService;
 
     @FXML

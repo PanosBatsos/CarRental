@@ -13,4 +13,5 @@ module com.example.carrental {
     exports com.example.carrental;
 
     opens com.example.carrental.controller to javafx.fxml;
+    opens com.example.carrental.model to javafx.base;
 }
