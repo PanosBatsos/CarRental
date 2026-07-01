@@ -14,6 +14,10 @@ public class UserService {
         this.userRepository = new UserRepositoryImpl();
     }
 
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
     public List<User> loadAllUsers() throws SQLException {
         return userRepository.loadAllUsers();
     }
