@@ -36,6 +36,7 @@ public class AdminMenuController {
     @FXML
     public void initialize() {
         usersLabel.setOnMouseClicked(event -> loadView("/com/example/carrental/users-view.fxml"));
+        carsLabel.setOnMouseClicked(event -> loadView("/com/example/carrental/car-view.fxml"));
     }
 
     private void loadView(String path) {
