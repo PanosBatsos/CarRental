@@ -22,7 +22,6 @@ public class CarServiceTest {
     @Mock
     private CarRepository carRepository;
 
-
     private CarService carService;
 
     @BeforeEach
