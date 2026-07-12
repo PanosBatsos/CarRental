@@ -24,6 +24,7 @@ public class LoginPageController {
 
     @FXML
     private Button loginButton;
+
     private final AuthService authService;
 
     @FXML
@@ -47,6 +48,10 @@ public class LoginPageController {
             if (user.getRole().equals(Role.ADMIN)) {
                 path = "/com/example/carrental/admin-menu.fxml";
                 windowTitle = "Car Rental - Admin Dashboard";
+                System.out.println("Role: " + user.getRole());
+            } else if (user.getRole().equals(Role.EMPLOYEE)) {
+                path = "/com/example/carrental/user-menu.fxml";
+                windowTitle = "Car Rental - Staff Dashboard";
                 System.out.println("Role: " + user.getRole());
             }
 

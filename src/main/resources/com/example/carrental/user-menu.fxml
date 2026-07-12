@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="1200.0" stylesheets="@menu-style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.carrental.controller.UserMenuController">
+    <children>
+        <AnchorPane prefHeight="900.0" prefWidth="200.0" style="-fx-background-color: black;">
+            <children>
+                <Label alignment="CENTER" layoutX="11.0" layoutY="6.0" prefHeight="100.0" prefWidth="200.0" text="Hello: USER" textFill="WHITE">
+                    <font>
+                        <Font size="22.0" />
+                    </font>
+                </Label>
+
+                <!-- Επιτρεπτές λειτουργίες για τον Υπάλληλο -->
+                <Label fx:id="ordersLabel" alignment="CENTER" layoutX="6.0" layoutY="191.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Orders" textFill="WHITE">
+                    <font>
+                        <Font size="22.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="customersLabel" alignment="CENTER" layoutX="6.0" layoutY="241.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Customers" textFill="WHITE">
+                    <font>
+                        <Font size="22.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="rentalsLabel" alignment="CENTER" layoutX="6.0" layoutY="291.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Rentals" textFill="WHITE">
+                    <font>
+                        <Font size="22.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="logoutLabel" alignment="CENTER" layoutX="6.0" layoutY="829.0" prefHeight="50.0" prefWidth="200.0" styleClass="menu-label" text="Logout" textFill="WHITE">
+                    <font>
+                        <Font size="22.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+
+        <AnchorPane fx:id="contentPane" layoutX="219.0" layoutY="15.0" prefHeight="870.0" prefWidth="967.0" />
+    </children>
+    <effect>
+        <InnerShadow />
+    </effect>
+</AnchorPane>

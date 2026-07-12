@@ -12,7 +12,8 @@ public class Order {
     private String id;
     private String customerId;
     private String requestedCategory;
+    private String carId;
     private LocalDate startDate;
     private LocalDate endDate;
-    private String status;
+    private OrderStatus status;
 }
