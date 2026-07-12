@@ -1,11 +1,18 @@
 package com.example.carrental.controller;
 
+import com.example.carrental.model.Car;
 import com.example.carrental.model.Order;
 import com.example.carrental.model.OrderStatus;
+import com.example.carrental.model.Rental;
+import com.example.carrental.service.CarService;
 import com.example.carrental.service.OrderService;
+import com.example.carrental.service.RentalService;
+import com.mysql.cj.jdbc.result.CachedResultSetMetaData;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -50,7 +57,7 @@ public class OrdersViewController {
     private DatePicker endDatePicker;
 
     @FXML
-    private TextField carIdTextField;
+    private ComboBox<Car> carComboBox;
 
     @FXML
     private TextField statusTextField;
@@ -71,13 +78,18 @@ public class OrdersViewController {
     private Label messageLabel;
 
     private final OrderService orderService;
-
+    private final CarService carService;
     public OrdersViewController() throws SQLException {
         this.orderService = new OrderService();
+        this.carService = new CarService();
     }
 
     @FXML
     public void initialize() throws SQLException {
+
+
+
+
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         customerIdColumn.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         carIdColumn.setCellValueFactory(new PropertyValueFactory<>("carId"));
@@ -93,28 +105,53 @@ public class OrdersViewController {
             }
         });
 
+        List<Car> availableCars = carService.getAvailableCars();
+        carComboBox.setItems(FXCollections.observableArrayList(availableCars));
+
+        carComboBox.setConverter(new StringConverter<Car>() {
+            @Override
+            public String toString(Car car) {
+                if (car == null) return "";
+                return car.getBrand() + " " + car.getModel() + " (" + car.getLicencePlate() + ")";
+            }
+
+            @Override
+            public Car fromString(String string) {
+                return null;
+            }
+        });
+
         loadOrdersToTable();
     }
 
     @FXML
     public void approveOrder() {
         Order order = ordersTableView.getSelectionModel().getSelectedItem();
-
         if (order == null) {
             messageLabel.setText("Please select a pending order from the table!");
             return;
         }
+        if (order.getStatus() != OrderStatus.PENDING) {
+            messageLabel.setText("Only pending orders can be approved!");
+            return;
+        }
 
-        String carId = carIdTextField.getText().trim();
+        Car selectedCar = carComboBox.getValue();
+        if (selectedCar == null) {
+            messageLabel.setText("Please select a car from the dropdown to assign!");
+            return;
+        }
 
         try {
-            orderService.approveOrder(order.getId(), carId);
+            Rental rental = orderService.approveOrderAndCreateRental(order, selectedCar.getId());
+
+
+            carComboBox.setItems(FXCollections.observableArrayList(carService.getAvailableCars()));
 
             clearForm();
             loadOrdersToTable();
-
-            messageLabel.setText("Order approved successfully! Car assigned.");
-        } catch (IllegalArgumentException e) {
+            messageLabel.setText("Order approved! Rental created — total cost: " + rental.getTotalCost() + "€");
+        } catch (IllegalStateException | IllegalArgumentException e) {
             messageLabel.setText("Validation Error: " + e.getMessage());
         } catch (SQLException e) {
             messageLabel.setText("Database Error: Could not approve the order.");
@@ -151,18 +188,16 @@ public class OrdersViewController {
             return;
         }
 
-
         order.setCustomerId(customerIdTextField.getText().trim());
         order.setRequestedCategory(categoryTextField.getText().trim());
 
-        String carIdInput = carIdTextField.getText().trim();
-        order.setCarId(carIdInput.isEmpty() ? null : carIdInput);
+        Car selectedCar = carComboBox.getValue();
+        order.setCarId(selectedCar != null ? String.valueOf(selectedCar.getId()) : null);
 
         order.setStartDate(startDatePicker.getValue());
         order.setEndDate(endDatePicker.getValue());
 
         try {
-            order.setStatus(OrderStatus.valueOf(statusTextField.getText().trim().toUpperCase()));
 
             orderService.modifyOrder(order);
 
@@ -198,7 +233,6 @@ public class OrdersViewController {
         }
     }
 
-
     private void loadOrdersToTable() throws SQLException {
         List<Order> orders = orderService.loadAllOrders();
 
@@ -211,21 +245,37 @@ public class OrdersViewController {
         customerIdTextField.setText(order.getCustomerId());
         categoryTextField.setText(order.getRequestedCategory());
 
-        carIdTextField.setText(order.getCarId() != null ? order.getCarId() : "");
+        String orderCarId = order.getCarId();
+        if (orderCarId != null && !orderCarId.isEmpty()) {
+            Car match = null;
+            for (Car car : carComboBox.getItems()) {
+                if (orderCarId.equals(car.getId())) { match = car; break; }
+            }
+            if (match == null) {
+                try {
+                    carService.findById(orderCarId).ifPresent(c -> {
+                        carComboBox.getItems().add(c);
+                        carComboBox.getSelectionModel().select(c);
+                    });
+                } catch (SQLException e) {
+                    messageLabel.setText("Could not load assigned car.");
+                }
+            } else {
+                carComboBox.getSelectionModel().select(match);
+            }
+        } else {
+            carComboBox.getSelectionModel().clearSelection();
+        }
 
         startDatePicker.setValue(order.getStartDate());
         endDatePicker.setValue(order.getEndDate());
 
-        statusTextField.setText(order.getStatus().name());
     }
 
     private void clearForm() {
         customerIdTextField.clear();
         categoryTextField.clear();
-        carIdTextField.clear();
-        statusTextField.clear();
-
-
+        carComboBox.getSelectionModel().clearSelection();
         startDatePicker.setValue(null);
         endDatePicker.setValue(null);
     }

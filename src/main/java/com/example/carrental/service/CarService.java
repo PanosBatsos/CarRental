@@ -6,6 +6,7 @@ import com.example.carrental.model.repository.CarRepositoryImpl;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 public class CarService {
     private final CarRepository carRepository;
@@ -32,5 +33,13 @@ public class CarService {
 
     public void deleteById(String id) throws SQLException {
         carRepository.deleteById(id);
+    }
+
+    public List<Car> getAvailableCars() throws SQLException {
+        return carRepository.getAvailableCars();
+    }
+
+    public Optional<Car> findById(String id) throws SQLException {
+        return carRepository.findById(id);
     }
 }

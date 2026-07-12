@@ -1,7 +1,10 @@
 package com.example.carrental.service;
 
 import com.example.carrental.model.Order;
+import com.example.carrental.model.repository.CarRepository;
+import com.example.carrental.model.repository.DatabaseConnection;
 import com.example.carrental.model.repository.OrderRepository;
+import com.example.carrental.model.repository.RentalRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,11 +24,21 @@ public class OrderServiceTest {
     @Mock
     private OrderRepository orderRepository;
 
+    @Mock
+    private RentalRepository rentalRepository;
+
+    @Mock
+    private CarRepository carRepository;
+
+    @Mock
+    private DatabaseConnection databaseConnection;
+
     private OrderService orderService;
 
     @BeforeEach
     void setUp() {
-        orderService = new OrderService(orderRepository);
+        orderService = new OrderService(
+                orderRepository, rentalRepository, carRepository, databaseConnection);
     }
 
     @Test

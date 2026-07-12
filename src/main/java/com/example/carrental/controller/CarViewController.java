@@ -89,7 +89,14 @@ public class CarViewController {
     }
 
     public void createCar()  {
-            Car car = getTextFields();
+        Car car = getTextFields();
+        if (car.getStatus() == null || car.getLicencePlate().isEmpty()
+                || car.getBrand().isEmpty() || car.getModel().isEmpty()
+                || car.getCategory().isEmpty()) {
+            messageLabel.setText("Please fill all fields and select a status!");
+            return;
+        }
+
 
         try {
             carService.create(car);

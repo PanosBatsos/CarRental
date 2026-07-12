@@ -14,4 +14,7 @@ public class Car {
     private String model;
     private String category;
     private CarStatus status;
+
+
+
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -27,15 +28,12 @@
         <Label layoutX="380.0" layoutY="640.0" prefHeight="17.0" prefWidth="100.0" text="Category:" />
         <Label layoutX="380.0" layoutY="670.0" prefHeight="17.0" prefWidth="100.0" text="Start Date:" />
         <Label layoutX="380.0" layoutY="700.0" prefHeight="17.0" prefWidth="100.0" text="End Date:" />
-        <Label layoutX="380.0" layoutY="730.0" prefHeight="17.0" prefWidth="100.0" text="Car ID:" />
-        <Label layoutX="380.0" layoutY="760.0" prefHeight="17.0" prefWidth="100.0" text="Status:" />
+        <Label layoutX="380.0" layoutY="730.0" prefHeight="17.0" prefWidth="100.0" text="Car:" />
 
         <TextField fx:id="customerIdTextField" layoutX="484.0" layoutY="606.0" prefHeight="25.0" prefWidth="149.0" promptText="Customer UUID..." />
         <TextField fx:id="categoryTextField" layoutX="484.0" layoutY="636.0" prefHeight="25.0" prefWidth="149.0" promptText="e.g. SUV, Economy" />
         <DatePicker fx:id="startDatePicker" layoutX="484.0" layoutY="666.0" prefHeight="25.0" prefWidth="149.0" promptText="Select Start Date" />
         <DatePicker fx:id="endDatePicker" layoutX="484.0" layoutY="696.0" prefHeight="25.0" prefWidth="149.0" promptText="Select End Date" />
-        <TextField fx:id="carIdTextField" layoutX="484.0" layoutY="726.0" prefHeight="25.0" prefWidth="149.0" promptText="Car UUID (for Approval)" />
-        <TextField fx:id="statusTextField" layoutX="484.0" layoutY="756.0" prefHeight="25.0" prefWidth="149.0" promptText="PENDING, APPROVED..." />
 
         <Button fx:id="approveButton" layoutX="300.0" layoutY="795.0" mnemonicParsing="false" onAction="#approveOrder" prefHeight="25.0" prefWidth="70.0" text="Approve" />
         <Button fx:id="rejectButton" layoutX="400.0" layoutY="795.0" mnemonicParsing="false" onAction="#rejectOrder" prefHeight="25.0" prefWidth="70.0" text="Reject" />
@@ -47,5 +45,6 @@
                 <Font size="14.0" />
             </font>
         </Label>
+      <ComboBox fx:id="carComboBox" layoutX="484.0" layoutY="726.0" prefWidth="150.0" />
     </children>
 </AnchorPane>

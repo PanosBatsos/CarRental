@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class CarRepositoryImpl implements CarRepository{
 
@@ -104,5 +105,62 @@ public class CarRepositoryImpl implements CarRepository{
             statement.setString(1, id);
             statement.executeUpdate();
         }
+    }
+
+    @Override
+    public List<Car> getAvailableCars() throws SQLException {
+        List<Car> availableCars = new ArrayList<>();
+        String sqlQuery = "SELECT * FROM Cars WHERE status = 'AVAILABLE'";
+        Connection connection = databaseConnection.getConnection();
+
+        try (PreparedStatement statement = connection.prepareStatement(sqlQuery);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                Car car = new Car();
+                car.setId(resultSet.getString("id"));
+                car.setLicencePlate(resultSet.getString("licence_plate"));
+                car.setBrand(resultSet.getString("brand"));
+                car.setModel(resultSet.getString("model"));
+                car.setCategory(resultSet.getString("category"));
+                car.setStatus(CarStatus.valueOf(resultSet.getString("status")));
+                availableCars.add(car);
+            }
+        }
+        return availableCars;
+    }
+
+    @Override
+    public void updateStatus(String id, CarStatus status) throws SQLException {
+        String sqlQuery = "UPDATE Cars SET status = ? WHERE id = ?";
+        Connection connection = databaseConnection.getConnection();
+
+        try (PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
+            statement.setString(1, status.name());
+            statement.setString(2, id);
+            statement.executeUpdate();
+        }
+    }
+
+    @Override
+    public Optional<Car> findById(String id) throws SQLException {
+        String sqlQuery = "SELECT * FROM Cars WHERE id = ?";
+        Connection connection = databaseConnection.getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
+            statement.setString(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    Car car = new Car();
+                    car.setId(resultSet.getString("id"));
+                    car.setLicencePlate(resultSet.getString("licence_plate"));
+                    car.setBrand(resultSet.getString("brand"));
+                    car.setModel(resultSet.getString("model"));
+                    car.setCategory(resultSet.getString("category"));
+                    car.setStatus(CarStatus.valueOf(resultSet.getString("status")));
+                    return Optional.of(car);
+                }
+            }
+        }
+        return Optional.empty();
     }
 }

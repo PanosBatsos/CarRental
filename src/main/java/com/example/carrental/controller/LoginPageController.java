@@ -36,7 +36,7 @@ public class LoginPageController {
 
     public void login() throws SQLException {
         String username = usernameTextField.getText().trim();
-        String password = passwordTextField.getText().trim();
+        String password = passwordTextField.getText();
 
         User user = authService.login(username, password);
 

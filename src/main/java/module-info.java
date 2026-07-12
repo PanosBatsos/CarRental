@@ -8,6 +8,7 @@ module com.example.carrental {
     requires eu.hansolo.tilesfx;
     requires static lombok;
     requires java.sql;
+    requires mysql.connector.j;
 
     opens com.example.carrental to javafx.fxml;
     exports com.example.carrental;

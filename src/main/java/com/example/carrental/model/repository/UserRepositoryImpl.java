@@ -18,37 +18,28 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public Optional<User> authenticate(String username, String password) throws SQLException {
         String sqlQuery = "SELECT * FROM Users WHERE username = ? AND password = ?";
+        Connection connection = databaseConnection.getConnection();
 
-        try {
-            Connection connection = databaseConnection.getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
+            statement.setString(1, username);
+            statement.setString(2, password);
 
-            try(PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
-               statement.setString(1, username);
-               statement.setString(2, password);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    User user = new User();
+                    user.setId(resultSet.getString("id"));
+                    user.setUsername(resultSet.getString("username"));
+                    user.setPassword(resultSet.getString("password"));
+                    user.setRole(Role.valueOf(resultSet.getString("role").toUpperCase()));
 
-               try (ResultSet resultSet = statement.executeQuery()) {
-                   if (resultSet.next()) {
-                       User user = new User();
-                       user.setId(resultSet.getString("id"));
-                       user.setUsername(resultSet.getString("username"));
-                       user.setPassword(resultSet.getString("password"));
-                       String role = resultSet.getString("role");
-                       user.setRole(Role.valueOf(role.toUpperCase()));
-
-                       Timestamp timestamp = resultSet.getTimestamp("created_at");
-                       if (timestamp != null) {
-                           user.setCreatedAt(timestamp.toLocalDateTime());
-                       }
-
-                       return Optional.of(user);
-                   }
-               }
+                    Timestamp timestamp = resultSet.getTimestamp("created_at");
+                    if (timestamp != null) {
+                        user.setCreatedAt(timestamp.toLocalDateTime());
+                    }
+                    return Optional.of(user);
+                }
             }
-        } catch (SQLException e) {
-            System.err.println("Error at authentication: " + e.getMessage());
-            e.printStackTrace();
         }
-
         return Optional.empty();
     }
 
